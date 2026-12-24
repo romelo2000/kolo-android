@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOLO — офлайн-астрология и народный календарь для Android</title>
+<meta name="description" content="KOLO — офлайн-приложение для Android: ведическая астрология (панчанга, вимшоттари-даша, лунные стоянки) и славянский народный календарь. Без интернета, аккаунтов и рекламы.">
+<meta property="og:title" content="KOLO — голос ведуна в кармане">
+<meta property="og:description" content="Ведическая астрология и славянский народный календарь. Полностью офлайн, без рекламы и сбора данных.">
+<meta property="og:image" content="images/og-cover.png">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/png" href="images/icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=PT+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#0d1420; --night2:#131d2e; --paper:#f3ead8; --paper2:#e9dfc8;
+  --gold:#d4a94e; --gold-soft:#b98f3e; --ink:#241d12; --mist:#8fa3bd; --line:#2a3a52;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--night);color:var(--paper);font-family:'PT Serif',Georgia,serif;font-size:18px;line-height:1.65}
+h1,h2,h3{font-family:'Playfair Display',serif;font-weight:600}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+/* ---- hero ---- */
+.hero{text-align:center;padding:88px 24px 64px;background:
+  radial-gradient(ellipse 900px 480px at 50% -80px, rgba(212,169,78,.13), transparent),
+  radial-gradient(ellipse 700px 500px at 85% 30%, rgba(90,120,170,.10), transparent),var(--night)}
+.hero img.icon{width:128px;height:128px;border-radius:28px;box-shadow:0 10px 44px rgba(212,169,78,.28)}
+.hero h1{font-size:64px;letter-spacing:.14em;margin:26px 0 6px;color:var(--gold);font-weight:700}
+.hero .tag{font-style:italic;font-family:'Playfair Display',serif;font-size:23px;color:var(--paper);opacity:.92}
+.hero .sub{max-width:640px;margin:22px auto 0;color:var(--mist);font-size:17.5px}
+.badges{margin-top:30px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.badge{border:1px solid var(--gold-soft);color:var(--gold);border-radius:999px;padding:6px 18px;font-size:14.5px;letter-spacing:.04em}
+/* ---- sections ---- */
+section{padding:64px 0}
+section.alt{background:var(--night2)}
+h2{font-size:34px;color:var(--gold);text-align:center;margin-bottom:12px}
+.lead{text-align:center;color:var(--mist);max-width:680px;margin:0 auto 44px;font-size:17.5px}
+/* feature cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.card{background:linear-gradient(160deg,#172339,#101a2b);border:1px solid var(--line);border-radius:16px;padding:28px 26px}
+.card h3{color:var(--gold);font-size:21px;margin-bottom:10px}
+.card p{color:#c8cfd9;font-size:16.5px}
+.card .ru{display:block;margin-top:8px;color:var(--mist);font-style:italic;font-size:15px}
+/* voice quote */
+.voice{background:linear-gradient(160deg,#1a2740,#101a2b);border:1px solid var(--gold-soft);border-radius:16px;padding:34px 34px;max-width:760px;margin:0 auto}
+.voice .q{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;color:var(--paper);line-height:1.6}
+.voice .who{margin-top:14px;color:var(--gold);font-size:14.5px;letter-spacing:.12em;text-transform:uppercase}
+/* screenshots */
+.shots{display:flex;gap:18px;overflow-x:auto;padding:10px 4px 26px;scroll-snap-type:x mandatory}
+.shots figure{flex:0 0 240px;scroll-snap-align:start}
+.shots img{width:240px;border-radius:18px;border:1px solid var(--line);display:block}
+.shots figcaption{color:var(--mist);font-size:14px;text-align:center;margin-top:10px}
+.shots::-webkit-scrollbar{height:8px}.shots::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+/* honesty table */
+table{width:100%;border-collapse:collapse;font-size:16.5px}
+td,th{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--gold);font-family:'Playfair Display',serif;font-weight:600}
+td:first-child{color:var(--paper);white-space:nowrap}
+td:last-child{color:#c8cfd9}
+/* download */
+.download{text-align:center}
+.btn{display:inline-block;background:var(--gold);color:var(--ink);font-family:'Playfair Display',serif;font-weight:700;font-size:20px;padding:16px 46px;border-radius:999px;text-decoration:none;transition:.2s;box-shadow:0 6px 30px rgba(212,169,78,.35)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 36px rgba(212,169,78,.5)}
+.dl-note{color:var(--mist);font-size:14.5px;margin-top:16px}
+.dl-steps{max-width:560px;margin:28px auto 0;text-align:left;color:#c8cfd9;font-size:15.5px}
+.dl-steps li{margin-bottom:7px}
+footer{padding:44px 0 60px;text-align:center;color:#5e7089;font-size:14.5px;border-top:1px solid var(--line)}
+footer a{color:var(--gold-soft);text-decoration:none}
+/* letter */
+.letter{max-width:720px;margin:0 auto;font-size:17.5px;color:#d5d9e0}
+.letter p{margin-bottom:18px}
+.letter em{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="icon" src="images/icon-512.png" alt="Знак KOLO">
+  <h1>KOLO</h1>
+  <div class="tag">Колесо времени — ведическая астрология и славянский народный календарь</div>
+  <p class="sub">Офлайн-приложение для Android, которое считает время так, как считали его две старые традиции — и говорит об этом простым человеческим языком, голосом ведуна.</p>
+  <div class="badges">
+    <span class="badge">Полностью офлайн</span>
+    <span class="badge">Без рекламы</span>
+    <span class="badge">Без аккаунтов</span>
+    <span class="badge">Без сбора данных</span>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Что умеет</h2>
+    <p class="lead">Не гороскоп «на сегодня» из журнала, а честный счёт времени по текстам традиции — с прозрачной границей между расчётом и пересказом.</p>
+    <div class="grid">
+      <div class="card"><h3>Голос дня</h3><p>Панчанга — пять членов лунного дня: вара, титхи, накшатра, йога, карана. Приложение переводит их в понятный ответ: чему день благоприятствует, чего не советует традиция.<span class="ru">«Сегодня день скорее поддерживающий»</span></p></div>
+      <div class="card"><h3>Личный счёт — тара-бала</h3><p>День общий для всех, но джйотиш считает его ещё и лично для вас — от вашей рождественской лунной стоянки. Девять тар кругом: «свершение», «благополучие», «друг»…</p></div>
+      <div class="card"><h3>Выбор дня под дело</h3><p>Мухурта — искусство выбора времени. Важное начало, дорога, торговля, закладка дома, лечение, союз, спор, учёба: приложение разведывает ближайшие недели и объясняет, почему день подходит.</p></div>
+      <div class="card"><h3>Периоды жизни</h3><p>Вимшоттари-даша — 120-летний цикл девяти управителей. Какой период идёт, какой подпериод внутри него, что обещает традиция — и какая ветка стиха про вашу карту.</p></div>
+      <div class="card"><h3>Натальная карта</h3><p>Раси и навамса (D1/D9), дома от асцендента и от Луны, узел судьбы Раху–Кету — с честной рамкой: это пересказ учения, а не закон вашей жизни.</p></div>
+      <div class="card"><h3>Славянский календарь</h3><p>Народные даты и приметы идут рядом с лунным счётом — два взгляда на одно время, как жили наши предки, знавшие обе традиции по-своему.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Как звучит голос ведуна</h2>
+    <p class="lead">Приложение говорит не таблицей, а речью толкователя — и всегда оставляет за вами право проверять.</p>
+    <div class="voice">
+      <div class="q">«День Учителя — день смысла и щедрости. Благоприятствует: совету и наставлению, учителям, началу учёбы. Не советует: не скупитесь и не спорьте со старшими — день проверяет широту, а не правоту».</div>
+      <div class="who">Карточка «Голос дня»</div>
+    </div>
+    <div class="voice" style="margin-top:22px">
+      <div class="q">«Это характер дня по традиции, а не прогноз — проверять ли ему на вашей жизни, решаете вы».</div>
+      <div class="who">Так приложение заканчивает каждый ответ</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Экраны</h2>
+    <p class="lead">Светлая «бумажная» тема альманаха — и ночное небо знака. Листайте →</p>
+    <div class="shots">
+      <figure><img src="screenshots/01-dom.png" alt="Главный экран"><figcaption>Дом — навигация вопросами: «Какой сегодня день?»</figcaption></figure>
+      <figure><img src="screenshots/02-golos-dnya.png" alt="Голос дня"><figcaption>Голос дня — характер дня простым языком</figcaption></figure>
+      <figure><img src="screenshots/03-lichny-schet.png" alt="Личный счёт"><figcaption>Личный счёт от рождественской стоянки</figcaption></figure>
+      <figure><img src="screenshots/04-vybor-dnya.png" alt="Выбор дня под дело"><figcaption>Выбор дня под дело — мухурта</figcaption></figure>
+      <figure><img src="screenshots/05-periody.png" alt="Периоды"><figcaption>Периоды — какое время идёт сейчас</figcaption></figure>
+      <figure><img src="screenshots/06-liniya-zhizni.png" alt="Линия жизни"><figcaption>Линия жизни по счёту традиции</figcaption></figure>
+      <figure><img src="screenshots/07-moe-vremya.png" alt="Моё время"><figcaption>«Куда идёт моя жизнь?» — совет времени</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2>Честность — главная функция</h2>
+    <p class="lead">Приложение никогда не притворяется точнее, чем есть. Каждый ответ помечен: это расчёт, это пересказ текста, это оценка.</p>
+    <table>
+      <tr><th>Что</th><th>Как честно подано</th></tr>
+      <tr><td>Полуденная Луна</td><td>Разведка дней считается по положению Луны в полдень — приложение прямо говорит: «ориентир, не расписание; перед делом сверьте точный день»</td></tr>
+      <tr><td>Точность эфемерид</td><td>Валидационный интервал 1900–2075; вне его — контролируемый отказ, а не непомеченный результат</td></tr>
+      <tr><td>Стихи БПХШ</td><td>Классические стихи условны («если планета сильна — то, если слаба — это») — приложение оценивает силу в вашей карте и говорит, какая ветка про вас, называя счёт «простым»</td></tr>
+      <tr><td>Неизвестное время рождения</td><td>Никакой подстановки полудня: личные разделы молчат, а не выдумывают</td></tr>
+      <tr><td>Сила узлов</td><td>Достоинство знака для Раху и Кету в традиции спорно — приложение оценивает их только по дому и говорит об этом</td></tr>
+      <tr><td>Веса мухурты</td><td>Баллы выбора дня — задокументированное упрощение: традиция очков не задаёт</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Из записок мастера</h2>
+    <div class="letter">
+      <p>Это приложение началось с простого раздражения: почему каждый «лунный календарь» в телефоне требует интернет, показывает рекламу и при этом не может объяснить, откуда взял его «благоприятный день для стрижки»?</p>
+      <p>KOLO — ответ. Оно считает само, на вашем устройстве: положения светил, лунные дни, стоянки, периоды. Оно знает два слоя времени — индийский счёт панчанги и славянский народный календарь. И оно умеет молчать, когда не знает, — потому что честное молчание лучше красивой выдумки.</p>
+      <p>Каждая строка толкования сверялась с источниками — «Брихат-парашара-хора-шастрой», «Мухурта-чинтамани», фольклорными записями. Где источники расходятся, приложение говорит «смешанное», а не выбирает за вас. Это медленный путь, но единственный честный.</p>
+      <p><em>Колесо времени вертится для всех одинаково — но каждому оно говорит своё.</em></p>
+    </div>
+  </div>
+</section>
+
+<section class="alt download">
+  <div class="wrap">
+    <h2>Скачать</h2>
+    <p class="lead">Версия 0.1.0 · Android 8.0+ · около 12 МБ · не требует ни одного разрешения</p>
+    <a class="btn" href="https://github.com/romelo2000/kolo-android/releases/latest/download/KOLO-0.1.0-release.apk">Скачать APK</a>
+    <div class="dl-note">Приложения нет в Google Play — устанавливается напрямую</div>
+    <ol class="dl-steps">
+      <li>Откройте ссылку на телефоне — скачается файл APK</li>
+      <li>Android спросит разрешение на установку из браузера — это нормально для прямой установки</li>
+      <li>После установки разрешение можно отозвать — самому KOLO оно не нужно</li>
+      <li>Проверка подлинности: SHA-256 сертификата и подробности — в описании релиза на GitHub</li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    KOLO — офлайн, без рекламы, аккаунтов и сбора данных · Работает без единого разрешения<br>
+    <a href="PRIVACY.md">Политика приватности</a> · <a href="https://github.com/romelo2000/kolo-android/releases">Все релизы</a>
+  </div>
+</footer>
+
+</body>
+</html>
